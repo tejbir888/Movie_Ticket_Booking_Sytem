@@ -1,0 +1,15 @@
+/**
+ * @file movie.cpp
+ * @brief Implements the Movie class methods.
+ */
+
+#include "movie.hpp"
+
+Movie::Movie(const std::string& name) : name(name) 
+{
+}
+
+std::string Movie::getName() const 
+{ 
+	return name; 
+}

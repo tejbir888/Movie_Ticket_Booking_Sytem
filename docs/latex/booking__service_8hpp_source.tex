@@ -1,0 +1,37 @@
+\doxysection{booking\+\_\+service.\+hpp}
+\hypertarget{booking__service_8hpp_source}{}\label{booking__service_8hpp_source}\index{include/booking\_service.hpp@{include/booking\_service.hpp}}
+\mbox{\hyperlink{booking__service_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{movie_8hpp}{movie.hpp}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{theater_8hpp}{theater.hpp}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_booking_service}{BookingService}}\ \{}
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_booking_service_ace87e7db1630ab28bf4c662b3317fe41}{addMovie}}(\textcolor{keyword}{const}\ std::string\&\ movieName);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_booking_service_a568fec40a941819433a38cb8fc1ae327}{addTheater}}(\textcolor{keyword}{const}\ std::string\&\ theaterName,\ \textcolor{keyword}{const}\ std::string\&\ movieName);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00038\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_booking_service_aae3290543b6328ce07cc7d42aec53353}{getMovies}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00045\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_booking_service_a811f0f748fce79ecb8fac3ac26e43d77}{getTheaters}}(\textcolor{keyword}{const}\ std::string\&\ movieName);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00053\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_booking_service_a4310ad6091cb8bd1ae8fb4086f88de22}{getAvailableSeats}}(\textcolor{keyword}{const}\ std::string\&\ movieName,\ \textcolor{keyword}{const}\ std::string\&\ theaterName);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_booking_service_a18372bb58453e72156c1f8abb6b05d84}{bookSeats}}(\textcolor{keyword}{const}\ std::string\&\ movieName,\ \textcolor{keyword}{const}\ std::string\&\ theaterName,\ \textcolor{keyword}{const}\ std::vector<std::string>\&\ seatsToBook);}
+\DoxyCodeLine{00063\ \ \ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_booking_service_a5a316d9e65afce6ab5ec70989c400233}{resetTheater}}(\textcolor{keyword}{const}\ std::string\&\ movieName,\ \textcolor{keyword}{const}\ std::string\&\ theaterName);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00073\ \ \ \ \ std::unordered\_map<std::string,\ std::unique\_ptr<Movie>>\ movies;}
+\DoxyCodeLine{00074\ \ \ \ \ std::unordered\_map<std::string,\ std::unordered\_map<std::string,\ std::unique\_ptr<Theater>>>\ movieToTheaters;}
+\DoxyCodeLine{00075\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,121 @@
+\doxysection{Theater Class Reference}
+\hypertarget{class_theater}{}\label{class_theater}\index{Theater@{Theater}}
+
+
+Represents a theater with seats that can be booked.  
+
+
+
+
+{\ttfamily \#include $<$theater.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_theater_a058fad2002533699e39369eae7aa5d0e}{Theater}} (const std\+::string \&name)
+\begin{DoxyCompactList}\small\item\em Constructs a theater with a given name and initializes seats. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_theater_ac9758eab8156f83e6398bc695584fc2f}{get\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Gets the theater\textquotesingle{}s name. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{class_theater_a341726b010678c4026e5e181bb33a430}{get\+Available\+Seats}} ()
+\begin{DoxyCompactList}\small\item\em Gets all available seats in the theater. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_theater_aec8feaf812decc4b7bdb095f11a95f19}{book\+Seats}} (const std\+::vector$<$ std\+::string $>$ \&seats)
+\begin{DoxyCompactList}\small\item\em Books the specified seats if available. \end{DoxyCompactList}\item 
+\Hypertarget{class_theater_a4014bfc2b4650cd14f9bc60806ba7d8e}\label{class_theater_a4014bfc2b4650cd14f9bc60806ba7d8e} 
+void {\bfseries reset} ()
+\begin{DoxyCompactList}\small\item\em Resets the theater\textquotesingle{}s seating to the initial state (all seats available). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_theater_a49eb5de7acb8bbb7715ed9210a8249e7}\label{class_theater_a49eb5de7acb8bbb7715ed9210a8249e7} 
+void {\bfseries initialize\+Seats} ()
+\begin{DoxyCompactList}\small\item\em Initializes the available seats to default values. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_theater_a42e5b285d01d654656d591314a5685fa}\label{class_theater_a42e5b285d01d654656d591314a5685fa} 
+std\+::string {\bfseries name}
+\item 
+\Hypertarget{class_theater_a6ad3a673f2937ced33d487c7ddf24214}\label{class_theater_a6ad3a673f2937ced33d487c7ddf24214} 
+std\+::unordered\+\_\+set$<$ std\+::string $>$ {\bfseries available\+Seats}
+\item 
+\Hypertarget{class_theater_a65ee34a448108b049f0ddb3fd9edef8b}\label{class_theater_a65ee34a448108b049f0ddb3fd9edef8b} 
+std\+::mutex {\bfseries seat\+Mutex}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a theater with seats that can be booked. 
+
+\label{doc-constructors}
+\Hypertarget{class_theater_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_theater_a058fad2002533699e39369eae7aa5d0e}\index{Theater@{Theater}!Theater@{Theater}}
+\index{Theater@{Theater}!Theater@{Theater}}
+\doxysubsubsection{\texorpdfstring{Theater()}{Theater()}}
+{\footnotesize\ttfamily \label{class_theater_a058fad2002533699e39369eae7aa5d0e} 
+Theater\+::\+Theater (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{name}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [explicit]}}
+
+
+
+Constructs a theater with a given name and initializes seats. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & Name of the theater. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_theater_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_theater_aec8feaf812decc4b7bdb095f11a95f19}\index{Theater@{Theater}!bookSeats@{bookSeats}}
+\index{bookSeats@{bookSeats}!Theater@{Theater}}
+\doxysubsubsection{\texorpdfstring{bookSeats()}{bookSeats()}}
+{\footnotesize\ttfamily \label{class_theater_aec8feaf812decc4b7bdb095f11a95f19} 
+bool Theater\+::book\+Seats (\begin{DoxyParamCaption}\item[{const std\+::vector$<$ std\+::string $>$ \&}]{seats}{}\end{DoxyParamCaption})}
+
+
+
+Books the specified seats if available. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em seats} & Vector of seats to book. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if all seats were booked successfully, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_theater_a341726b010678c4026e5e181bb33a430}\index{Theater@{Theater}!getAvailableSeats@{getAvailableSeats}}
+\index{getAvailableSeats@{getAvailableSeats}!Theater@{Theater}}
+\doxysubsubsection{\texorpdfstring{getAvailableSeats()}{getAvailableSeats()}}
+{\footnotesize\ttfamily \label{class_theater_a341726b010678c4026e5e181bb33a430} 
+std\+::vector$<$ std\+::string $>$ Theater\+::get\+Available\+Seats (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Gets all available seats in the theater. 
+
+\begin{DoxyReturn}{Returns}
+Vector of available seats. 
+\end{DoxyReturn}
+\Hypertarget{class_theater_ac9758eab8156f83e6398bc695584fc2f}\index{Theater@{Theater}!getName@{getName}}
+\index{getName@{getName}!Theater@{Theater}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily \label{class_theater_ac9758eab8156f83e6398bc695584fc2f} 
+std\+::string Theater\+::get\+Name (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the theater\textquotesingle{}s name. 
+
+\begin{DoxyReturn}{Returns}
+Name of the theater. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{theater_8hpp}{theater.\+hpp}}\item 
+src/\mbox{\hyperlink{theater_8cpp}{theater.\+cpp}}\end{DoxyCompactItemize}

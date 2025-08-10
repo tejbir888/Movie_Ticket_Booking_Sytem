@@ -1,0 +1,31 @@
+\doxysection{theater.\+hpp}
+\hypertarget{theater_8hpp_source}{}\label{theater_8hpp_source}\index{include/theater.hpp@{include/theater.hpp}}
+\mbox{\hyperlink{theater_8hpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_theater_a058fad2002533699e39369eae7aa5d0e}{Theater}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{class_theater_a058fad2002533699e39369eae7aa5d0e}{Theater}}(\textcolor{keyword}{const}\ std::string\&\ name);}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00028\ \ \ \ \ std::string\ \mbox{\hyperlink{class_theater_ac9758eab8156f83e6398bc695584fc2f}{getName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00034\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_theater_a341726b010678c4026e5e181bb33a430}{getAvailableSeats}}();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_theater_aec8feaf812decc4b7bdb095f11a95f19}{bookSeats}}(\textcolor{keyword}{const}\ std::vector<std::string>\&\ seats);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_theater_a4014bfc2b4650cd14f9bc60806ba7d8e}{reset}}();}
+\DoxyCodeLine{00047\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ \ \ \ std::string\ name;}
+\DoxyCodeLine{00049\ \ \ \ \ std::unordered\_set<std::string>\ availableSeats;}
+\DoxyCodeLine{00050\ \ \ \ \ std::mutex\ seatMutex;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_theater_a49eb5de7acb8bbb7715ed9210a8249e7}{initializeSeats}}();}
+\DoxyCodeLine{00056\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,176 @@
+\doxysection{Booking\+Service Class Reference}
+\hypertarget{class_booking_service}{}\label{class_booking_service}\index{BookingService@{BookingService}}
+
+
+Provides functionality for adding movies, theaters, booking seats, and retrieving data.  
+
+
+
+
+{\ttfamily \#include $<$booking\+\_\+service.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_booking_service_ace87e7db1630ab28bf4c662b3317fe41}{add\+Movie}} (const std\+::string \&movie\+Name)
+\begin{DoxyCompactList}\small\item\em Adds a new movie to the booking system. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_booking_service_a568fec40a941819433a38cb8fc1ae327}{add\+Theater}} (const std\+::string \&theater\+Name, const std\+::string \&movie\+Name)
+\begin{DoxyCompactList}\small\item\em Adds a theater to a specific movie. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{class_booking_service_aae3290543b6328ce07cc7d42aec53353}{get\+Movies}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves a list of all movies. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{class_booking_service_a811f0f748fce79ecb8fac3ac26e43d77}{get\+Theaters}} (const std\+::string \&movie\+Name)
+\begin{DoxyCompactList}\small\item\em Retrieves theaters showing a given movie. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{class_booking_service_a4310ad6091cb8bd1ae8fb4086f88de22}{get\+Available\+Seats}} (const std\+::string \&movie\+Name, const std\+::string \&theater\+Name)
+\begin{DoxyCompactList}\small\item\em Gets available seats for a given movie and theater. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_booking_service_a18372bb58453e72156c1f8abb6b05d84}{book\+Seats}} (const std\+::string \&movie\+Name, const std\+::string \&theater\+Name, const std\+::vector$<$ std\+::string $>$ \&seats\+To\+Book)
+\begin{DoxyCompactList}\small\item\em Books specific seats for a given movie and theater. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_booking_service_a5a316d9e65afce6ab5ec70989c400233}{reset\+Theater}} (const std\+::string \&movie\+Name, const std\+::string \&theater\+Name)
+\begin{DoxyCompactList}\small\item\em Resets a theater\textquotesingle{}s seating arrangement to its initial state. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_booking_service_a2529444fa0ecdd5fee75c8de2fe7265e}\label{class_booking_service_a2529444fa0ecdd5fee75c8de2fe7265e} 
+std\+::unordered\+\_\+map$<$ std\+::string, std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_movie}{Movie}} $>$ $>$ {\bfseries movies}
+\item 
+\Hypertarget{class_booking_service_a9f3bcc78abd2ae0f73d46313780d3d49}\label{class_booking_service_a9f3bcc78abd2ae0f73d46313780d3d49} 
+std\+::unordered\+\_\+map$<$ std\+::string, std\+::unordered\+\_\+map$<$ std\+::string, std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{class_theater}{Theater}} $>$ $>$ $>$ {\bfseries movie\+To\+Theaters}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Provides functionality for adding movies, theaters, booking seats, and retrieving data. 
+
+\label{doc-func-members}
+\Hypertarget{class_booking_service_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_booking_service_ace87e7db1630ab28bf4c662b3317fe41}\index{BookingService@{BookingService}!addMovie@{addMovie}}
+\index{addMovie@{addMovie}!BookingService@{BookingService}}
+\doxysubsubsection{\texorpdfstring{addMovie()}{addMovie()}}
+{\footnotesize\ttfamily \label{class_booking_service_ace87e7db1630ab28bf4c662b3317fe41} 
+void Booking\+Service\+::add\+Movie (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{movie\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Adds a new movie to the booking system. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em movie\+Name} & Name of the movie. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_booking_service_a568fec40a941819433a38cb8fc1ae327}\index{BookingService@{BookingService}!addTheater@{addTheater}}
+\index{addTheater@{addTheater}!BookingService@{BookingService}}
+\doxysubsubsection{\texorpdfstring{addTheater()}{addTheater()}}
+{\footnotesize\ttfamily \label{class_booking_service_a568fec40a941819433a38cb8fc1ae327} 
+void Booking\+Service\+::add\+Theater (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{theater\+Name}{, }\item[{const std\+::string \&}]{movie\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Adds a theater to a specific movie. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em movie\+Name} & Name of the movie. \\
+\hline
+{\em theater\+Name} & Name of the theater. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_booking_service_a18372bb58453e72156c1f8abb6b05d84}\index{BookingService@{BookingService}!bookSeats@{bookSeats}}
+\index{bookSeats@{bookSeats}!BookingService@{BookingService}}
+\doxysubsubsection{\texorpdfstring{bookSeats()}{bookSeats()}}
+{\footnotesize\ttfamily \label{class_booking_service_a18372bb58453e72156c1f8abb6b05d84} 
+bool Booking\+Service\+::book\+Seats (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{movie\+Name}{, }\item[{const std\+::string \&}]{theater\+Name}{, }\item[{const std\+::vector$<$ std\+::string $>$ \&}]{seats\+To\+Book}{}\end{DoxyParamCaption})}
+
+
+
+Books specific seats for a given movie and theater. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em movie\+Name} & Name of the movie. \\
+\hline
+{\em theater\+Name} & Name of the theater. \\
+\hline
+{\em seats\+To\+Book} & Vector containing seats to book. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if booking is successful, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_booking_service_a4310ad6091cb8bd1ae8fb4086f88de22}\index{BookingService@{BookingService}!getAvailableSeats@{getAvailableSeats}}
+\index{getAvailableSeats@{getAvailableSeats}!BookingService@{BookingService}}
+\doxysubsubsection{\texorpdfstring{getAvailableSeats()}{getAvailableSeats()}}
+{\footnotesize\ttfamily \label{class_booking_service_a4310ad6091cb8bd1ae8fb4086f88de22} 
+std\+::vector$<$ std\+::string $>$ Booking\+Service\+::get\+Available\+Seats (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{movie\+Name}{, }\item[{const std\+::string \&}]{theater\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Gets available seats for a given movie and theater. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em movie\+Name} & Name of the movie. \\
+\hline
+{\em theater\+Name} & Name of the theater. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector of available seat. 
+\end{DoxyReturn}
+\Hypertarget{class_booking_service_aae3290543b6328ce07cc7d42aec53353}\index{BookingService@{BookingService}!getMovies@{getMovies}}
+\index{getMovies@{getMovies}!BookingService@{BookingService}}
+\doxysubsubsection{\texorpdfstring{getMovies()}{getMovies()}}
+{\footnotesize\ttfamily \label{class_booking_service_aae3290543b6328ce07cc7d42aec53353} 
+std\+::vector$<$ std\+::string $>$ Booking\+Service\+::get\+Movies (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves a list of all movies. 
+
+\begin{DoxyReturn}{Returns}
+Vector containing movie names. 
+\end{DoxyReturn}
+\Hypertarget{class_booking_service_a811f0f748fce79ecb8fac3ac26e43d77}\index{BookingService@{BookingService}!getTheaters@{getTheaters}}
+\index{getTheaters@{getTheaters}!BookingService@{BookingService}}
+\doxysubsubsection{\texorpdfstring{getTheaters()}{getTheaters()}}
+{\footnotesize\ttfamily \label{class_booking_service_a811f0f748fce79ecb8fac3ac26e43d77} 
+std\+::vector$<$ std\+::string $>$ Booking\+Service\+::get\+Theaters (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{movie\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves theaters showing a given movie. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em movie\+Name} & Name of the movie. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector containing theater names. 
+\end{DoxyReturn}
+\Hypertarget{class_booking_service_a5a316d9e65afce6ab5ec70989c400233}\index{BookingService@{BookingService}!resetTheater@{resetTheater}}
+\index{resetTheater@{resetTheater}!BookingService@{BookingService}}
+\doxysubsubsection{\texorpdfstring{resetTheater()}{resetTheater()}}
+{\footnotesize\ttfamily \label{class_booking_service_a5a316d9e65afce6ab5ec70989c400233} 
+bool Booking\+Service\+::reset\+Theater (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{movie\+Name}{, }\item[{const std\+::string \&}]{theater\+Name}{}\end{DoxyParamCaption})}
+
+
+
+Resets a theater\textquotesingle{}s seating arrangement to its initial state. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em movie\+Name} & Name of the movie. \\
+\hline
+{\em theater\+Name} & Name of the theater. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if reset was successful, false otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include/\mbox{\hyperlink{booking__service_8hpp}{booking\+\_\+service.\+hpp}}\item 
+src/\mbox{\hyperlink{booking__service_8cpp}{booking\+\_\+service.\+cpp}}\end{DoxyCompactItemize}
